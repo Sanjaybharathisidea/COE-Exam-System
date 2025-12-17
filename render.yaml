@@ -1,0 +1,23 @@
+services:
+  # Backend API Service
+  - type: web
+    name: coe-exam-backend
+    env: node
+    region: singapore
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGO_URI
+        sync: false  # You'll set this in Render dashboard
+
+databases:
+  # MongoDB Database
+  - name: coe-exam-mongodb
+    plan: free
+    databaseName: coe_exam_system
+

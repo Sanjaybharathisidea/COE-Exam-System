@@ -1,0 +1,16 @@
+Run backend → npx nodemon server.js
+
+Run frontend → npm run dev
+
+Go to http://localhost:5173
+
+Try all three roles!
+
+
+example credintaials 
+
+Role	Username	Password
+Admin	coeadmin	coe@123
+Faculty	faculty	fac@123
+Student	student1	pass123
+Student	student2	mypassword

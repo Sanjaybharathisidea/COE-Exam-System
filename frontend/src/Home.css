@@ -1,0 +1,320 @@
+
+
+body, .eduread-bg {
+  background: #fff;
+  margin: 0;
+  padding: 0;
+}
+
+/* Header */
+.eduread-header {
+  background: #232323;
+  color: #fff;
+  padding-bottom: 0;
+}
+.eduread-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2em 1em 0.3em 1em;
+  gap: 2.3em;
+  width: 100%;
+}
+
+.eduread-logo {
+  width: 72px;
+  height: 102px;
+  object-fit: cover;
+  border-radius: 11px;
+  border: 2px solid #FFC300;
+  background: #fff;
+}
+
+.eduread-header-bar span {
+  color: #FFC300;
+  font-weight: 800;
+  font-size: 1.55rem;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.eduread-header > div:nth-child(2) {
+  color: #fff;
+  background: #232323;
+  font-size: 1.01rem;
+  font-weight: 500;
+  text-align: center;
+  padding: 0.38em 2em 0.94em 2em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.8em;
+}
+
+.eduread-btn-yellow {
+  background: #FFC300;
+  color: #232323;
+  border: none;
+  font-weight: 700;
+  padding: 0.75em 2em;
+  border-radius: 2em;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background 0.15s;
+  box-shadow: 0 1px 8px #FFC300cc;
+}
+
+.eduread-btn-yellow:hover {
+  background: #ffb000;
+}
+
+.eduread-btn-black {
+  background: #232323;
+  color: #FFC300;
+  border: none;
+  font-weight: 700;
+  padding: 0.75em 2em;
+  border-radius: 2em;
+  cursor: pointer;
+  font-size: 1em;
+  margin-top: 0.7em;
+}
+
+/* Hero Section */
+.eduread-hero {
+  background: url('https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') no-repeat center/cover;
+  position: relative;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  padding: 2em 0 2em 0;
+  z-index: 0;
+}
+
+.eduread-hero-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(13,17,26,0.43);
+  z-index: 1;
+}
+
+.eduread-hero-content {
+  z-index: 2;
+  color: #fff;
+  margin-left: 6vw;
+  flex: 2;
+  animation: fadeSlideIn 2.5s ease forwards;
+}
+
+.eduread-hero-content h1, .eduread-hero-content h2 {
+  font-weight: bold;
+  margin: 0 0 .22em 0;
+}
+
+.eduread-hero-content h1 {
+  font-size: 2.3em;
+}
+
+.eduread-hero-content h2 {
+  font-size: 1.28em;
+  color: #ffc300;
+}
+
+.eduread-hero-content p {
+  font-size: 1.02em;
+  max-width: 480px;
+}
+
+.eduread-hero-content button {
+  margin-top: 1.1em;
+}
+
+.eduread-hero-imgwrap {
+  z-index: 2;
+  margin-left: auto;
+  margin-right: 7vw;
+}
+
+/* Feature Bar */
+.eduread-featurebar {
+  background: #161616;
+  color: #fff;
+  border-radius: 0.8em;
+  margin: -55px auto 1.2em auto;
+  max-width: 890px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 3px 24px rgba(0,0,0,0.17);
+  z-index: 10;
+  position: relative;
+  animation: fadeSlideIn 2.5s ease forwards;
+}
+
+.eduread-featurebar-text {
+  font-size: 1.19em;
+  font-weight: 600;
+  flex: 3;
+  padding: 1.3em 2.2em;
+  font-style: italic;
+}
+
+.eduread-featurebar-cards {
+  display: flex;
+  gap: 1.2em;
+  flex: 6;
+  justify-content: center;
+  align-items: center;
+}
+
+.eduread-featurebar-card {
+  background: #FFC300;
+  color: #232323;
+  padding: 0.72em 1em;
+  border-radius: 0.6em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 120px;
+  gap: 0.28em;
+  font-size: 1.04em;
+  font-weight: 600;
+}
+
+/* Main layout */
+.eduread-main {
+  max-width: 1180px;
+  margin: 0 auto 2.5em auto;
+  padding: 0 2em;
+  animation: fadeSlideIn 2.5s ease forwards;
+}
+
+.eduread-info-row {
+  display: flex;
+  gap: 2.2em;
+  margin: 2em 0 2em 0;
+}
+
+.eduread-info-left {
+  flex: 2;
+  background: #fff;
+  padding: 2.1em 1.7em;
+  border-radius: .7em;
+  box-shadow: 0 1px 13px rgba(32,32,32,.07);
+}
+
+.eduread-info-right {
+  flex: 1.15;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.eduread-eventbox {
+  background: #FFC300;
+  border-radius: .8em;
+  color: #232323;
+  font-size: 1.04em;
+  font-weight: 500;
+  padding: 1.35em 1em;
+  width: 90%;
+}
+
+.eduread-eventbox h3 {
+  margin-top: 0;
+}
+
+/* Yellow/black paired boxes like in bottom section */
+.eduread-pair {
+  margin-bottom: 2.3em;
+  display: flex;
+  gap: 2.2em;
+}
+
+.eduread-pair-left, .eduread-pair-right {
+  background: #FFC300;
+  padding: 2.3em 1.7em;
+  border-radius: .85em;
+  flex: 1;
+  color: #232323;
+}
+
+.eduread-pair-right {
+  background: #222;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.eduread-pair h3 {
+  margin-top: 0;
+}
+
+.eduread-btn-yellow {
+  background: #FFC300;
+  color: #232323;
+  border: none;
+  font-weight: 700;
+  padding: 0.75em 2em;
+  border-radius: 2em;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background 0.15s;
+  box-shadow: 0 1px 8px #FFC300cc;
+}
+
+.eduread-btn-yellow:hover {
+  background: #ffb000;
+}
+
+.eduread-btn-black {
+  background: #232323;
+  color: #FFC300;
+  border: none;
+  font-weight: 700;
+  padding: 0.75em 2em;
+  border-radius: 2em;
+  cursor: pointer;
+  font-size: 1em;
+  margin-top: 0.7em;
+}
+
+.eduread-footer {
+  text-align: center;
+  background: #222;
+  color: #FFC300;
+  font-size: 1.05em;
+  padding: 1.9em 0 1.4em 0;
+  border-top-left-radius: 1.12em;
+  border-top-right-radius: 1.12em;
+  margin-top: 2.5em;
+}
+
+.eduread-footer a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Animations */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(80px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 900px) {
+  .eduread-hero, .eduread-info-row, .eduread-pair {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .eduread-featurebar {
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 96vw;
+    gap: 1em;
+  }
+}

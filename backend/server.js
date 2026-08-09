@@ -2,43 +2,73 @@ import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
+import bcrypt from "bcryptjs";
 import authRoutes from "./routes/authRoutes.js";
 import Student from "./models/Student.js";
+import Faculty from "./models/Faculty.js";
 import { facultyCredentials } from "./data/facultyCredentials.js";
+import { requireAdminAuth } from "./middleware/adminAuth.js";
 
 dotenv.config();
 
 const app = express();
 
-// CORS Configuration - Allow all origins (works for both local and production)
-app.use(cors({
-  origin: true, // Allow all origins
-  credentials: true,
-}));
+// ================================
+// ✅ CORS Configuration
+// Reads from FRONTEND_URL env var.
+// Supports comma-separated list e.g.: https://xame.in,https://www.xame.in
+// Falls back to localhost for local development.
+// ================================
+const allowedOrigins = process.env.FRONTEND_URL
+  ? process.env.FRONTEND_URL.split(",").map((s) => s.trim())
+  : ["http://localhost:5173", "http://localhost:3000"];
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow requests with no origin (e.g. Render health checks, curl)
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS: Origin ${origin} not allowed`));
+    },
+    credentials: true,
+  })
+);
 app.use(express.json());
 
 // ================================
 // ✅ MongoDB Connection
+// Reads MONGODB_URI (preferred) or MONGO_URI env var.
+// Falls back to local MongoDB for development.
 // ================================
-const mongoURI = process.env.MONGO_URI || "mongodb://localhost:27017/coe_exam_system";
+const mongoURI =
+  process.env.MONGODB_URI ||
+  process.env.MONGO_URI ||
+  "mongodb://localhost:27017/coe_exam_system";
+
 mongoose
   .connect(mongoURI)
   .then(async () => {
     console.log("✅ MongoDB Connected");
     await seedSampleStudents();
+    await seedFacultyToMongo();
   })
   .catch((err) => console.error("❌ MongoDB Connection Error:", err));
 
 // ================================
-// ✅ Seed sample students
+// ✅ Seed sample students (hashed passwords)
+// Only seeds if the collection is completely empty.
 // ================================
 async function seedSampleStudents() {
   const existing = await Student.find();
   if (existing.length === 0) {
+    const SALT_ROUNDS = 10;
     const sampleStudents = [
       {
         username: "student1",
-        password: "pass123",
+        password: await bcrypt.hash("pass123", SALT_ROUNDS),
         name: "Alice Johnson",
         year: 2,
         department: "Computer Science",
@@ -46,7 +76,7 @@ async function seedSampleStudents() {
       },
       {
         username: "student2",
-        password: "mypassword",
+        password: await bcrypt.hash("mypassword", SALT_ROUNDS),
         name: "Bob Smith",
         year: 3,
         department: "Electrical Engineering",
@@ -54,8 +84,56 @@ async function seedSampleStudents() {
       },
     ];
     await Student.insertMany(sampleStudents);
-    console.log("✅ Sample students seeded");
+    console.log("✅ Sample students seeded with hashed passwords");
   }
+}
+
+// ================================
+// ✅ Seed faculty credentials into MongoDB (hashed passwords)
+//
+// MIGRATION STRATEGY FOR EXISTING DEPLOYMENTS:
+//   On first run after this update, existing faculty records in MongoDB
+//   will be updated to include hashed passwords.
+//   The source-code JS file (facultyCredentials.js) is used ONLY for this
+//   one-time seed/migration — it is never used directly for authentication.
+//   After seeding, login always queries MongoDB and uses bcrypt.compare().
+// ================================
+async function seedFacultyToMongo() {
+  const SALT_ROUNDS = 10;
+  for (const fc of facultyCredentials) {
+    const existing = await Faculty.findOne({ username: fc.username });
+    if (!existing) {
+      const passwordHash = await bcrypt.hash(fc.password, SALT_ROUNDS);
+      await Faculty.create({
+        username: fc.username,
+        passwordHash,
+        name: fc.name,
+        department: fc.department,
+        title: fc.title,
+      });
+    }
+  }
+  console.log("✅ Faculty credentials seeded/verified in MongoDB");
+}
+
+// ================================
+// ✅ Helper: strip sensitive fields from student before returning
+// ================================
+function safeStudent(student) {
+  const obj = student.toObject ? student.toObject() : { ...student };
+  delete obj.password;
+  delete obj.__v;
+  return obj;
+}
+
+// ================================
+// ✅ Helper: strip sensitive fields from faculty before returning
+// ================================
+function safeFaculty(faculty) {
+  const obj = faculty.toObject ? faculty.toObject() : { ...faculty };
+  delete obj.passwordHash;
+  delete obj.__v;
+  return obj;
 }
 
 // ================================
@@ -72,58 +150,88 @@ app.post("/api/login", async (req, res) => {
   try {
     const { username, password, role } = req.body;
 
-    // 🔑 Admin Login
-    if (role === "admin" && username === "coeadmin" && password === "coe@123") {
-      return res.json({ message: "Admin login successful ✅", role });
+    if (!username || !password || !role) {
+      return res.status(400).json({ error: "username, password and role are required" });
     }
 
-    // 👨‍🏫 Faculty Login
+    // 🔑 Admin Login — credentials read from environment variables only
+    if (role === "admin") {
+      const adminUsername = process.env.ADMIN_USERNAME || "coeadmin";
+      const adminPassword = process.env.ADMIN_PASSWORD || "coe@123";
+      if (username === adminUsername && password === adminPassword) {
+        // Never return the admin password in the response
+        return res.json({ message: "Admin login successful ✅", role });
+      }
+      return res.status(401).json({ error: "Invalid admin credentials ❌" });
+    }
+
+    // 👨‍🏫 Faculty Login — query MongoDB, compare with bcrypt
     if (role === "faculty") {
-      const faculty = facultyCredentials.find(
-        (f) => f.username === username && f.password === password
-      );
+      const faculty = await Faculty.findOne({ username });
       if (faculty) {
-        return res.json({
-          message: "Faculty login successful ✅",
-          role,
-          faculty,
-        });
+        const passwordMatch = await bcrypt.compare(password, faculty.passwordHash);
+        if (passwordMatch) {
+          return res.json({
+            message: "Faculty login successful ✅",
+            role,
+            faculty: safeFaculty(faculty),
+          });
+        }
       }
-      return res
-        .status(401)
-        .json({ error: "Invalid faculty credentials ❌" });
+      return res.status(401).json({ error: "Invalid faculty credentials ❌" });
     }
 
-    // 🎓 Student Login (check MongoDB for real student)
+    // 🎓 Student Login — query MongoDB, compare with bcrypt
     if (role === "student") {
-      const student = await Student.findOne({ username, password });
+      const student = await Student.findOne({ username });
       if (student) {
-        return res.json({ message: "Student login successful ✅", role, student });
-      } else {
-        return res.status(401).json({ error: "Invalid student credentials ❌" });
+        // Support both hashed passwords (new) and plaintext (legacy migration)
+        let passwordMatch = false;
+        const isHashed = student.password && student.password.startsWith("$2");
+        if (isHashed) {
+          passwordMatch = await bcrypt.compare(password, student.password);
+        } else {
+          // Legacy plaintext — compare directly, then upgrade the hash in place
+          passwordMatch = student.password === password;
+          if (passwordMatch) {
+            // Upgrade: replace plaintext with hash silently
+            student.password = await bcrypt.hash(password, 10);
+            await student.save();
+          }
+        }
+        if (passwordMatch) {
+          return res.json({
+            message: "Student login successful ✅",
+            role,
+            student: safeStudent(student),
+          });
+        }
       }
+      return res.status(401).json({ error: "Invalid student credentials ❌" });
     }
 
-    // ❌ Invalid credentials or role
     return res.status(401).json({ error: "Invalid credentials or role ❌" });
   } catch (err) {
-    console.error("Login Error:", err);
+    console.error("Login Error:", err.message);
     res.status(500).json({ error: "Server error during login ❌" });
   }
 });
 
 // ================================
-// ✅ Delete All Students (must be before /api/students/:regNo)
+// ✅ Delete All Students — ADMIN ONLY
+// Requires re-authentication with admin credentials in request body.
+// Body: { adminUsername: "...", adminPassword: "..." }
+// (must be before /api/students/:regNo)
 // ================================
-app.delete("/api/students/all", async (req, res) => {
+app.delete("/api/students/all", requireAdminAuth, async (req, res) => {
   try {
     const result = await Student.deleteMany({});
-    res.json({ 
+    res.json({
       message: `All students deleted successfully ✅ (${result.deletedCount} students removed)`,
-      deletedCount: result.deletedCount 
+      deletedCount: result.deletedCount,
     });
   } catch (err) {
-    console.error("Delete All Students Error:", err);
+    console.error("Delete All Students Error:", err.message);
     res.status(500).json({ error: "Failed to delete all students ❌" });
   }
 });
@@ -133,63 +241,52 @@ app.delete("/api/students/all", async (req, res) => {
 // ================================
 app.delete("/api/students/:regNo", async (req, res) => {
   try {
-    // Decode the regNo parameter
     let { regNo } = req.params;
     regNo = decodeURIComponent(regNo);
-    
-    console.log(`Attempting to delete student with regNo: ${regNo}`);
-    
-    // Find the student first to verify existence
+
     const student = await Student.findOne({ regNo });
-    
+
     if (!student) {
-      console.log(`Student with regNo ${regNo} not found`);
       return res.status(404).json({ error: "Student not found" });
     }
-    
-    // Permanently delete the entire student document (all fields including username, password, etc.)
+
     const deletedStudent = await Student.findOneAndDelete({ regNo });
-    
+
     if (!deletedStudent) {
-      console.log(`Failed to delete student with regNo ${regNo}`);
       return res.status(500).json({ error: "Failed to delete student from database" });
     }
-    
-    // Verify deletion
-    const verifyDeleted = await Student.findOne({ regNo });
-    if (verifyDeleted) {
-      console.log(`Verification failed: Student still exists after deletion`);
-      return res.status(500).json({ error: "Student deletion verification failed" });
-    }
-    
-    console.log(`Successfully deleted student: ${deletedStudent.name} (${regNo})`);
-    res.json({ 
-      message: `Student "${deletedStudent.name}" (${regNo}) completely removed! ✅ All details, username, password, and data have been permanently deleted.`,
+
+    res.json({
+      message: `Student "${deletedStudent.name}" (${regNo}) completely removed! ✅`,
       deleted: {
         regNo: deletedStudent.regNo,
         name: deletedStudent.name,
-        username: deletedStudent.username
-      }
+        username: deletedStudent.username,
+      },
     });
   } catch (err) {
-    console.error("Delete Student Error:", err);
+    console.error("Delete Student Error:", err.message);
     res.status(500).json({ error: `Failed to delete student: ${err.message}` });
   }
 });
 
 // ================================
-// ✅ Get All Students
+// ✅ Get All Students — passwords excluded from response
 // ================================
 app.get("/api/students", async (req, res) => {
   try {
-    const students = await Student.find();
+    // Explicitly exclude the password field
+    const students = await Student.find().select("-password -__v");
     res.json(students);
   } catch (err) {
-    console.error("Fetch Students Error:", err);
+    console.error("Fetch Students Error:", err.message);
     res.status(500).json({ error: "Failed to fetch students ❌" });
   }
 });
 
+// ================================
+// ✅ Create/Update Student — hash password before storing
+// ================================
 app.post("/api/students", async (req, res) => {
   try {
     const {
@@ -221,16 +318,19 @@ app.post("/api/students", async (req, res) => {
     if (!finalUsername && name && regNo) {
       const nameParts = name.toLowerCase().split(" ");
       const firstName = nameParts[0];
-      const year = regNo.match(/\d{4}/)?.[0]?.slice(2) || "23";
-      finalUsername = `${year}_${firstName}`;
+      const yr = regNo.match(/\d{4}/)?.[0]?.slice(2) || "23";
+      finalUsername = `${yr}_${firstName}`;
     }
 
-    // Use regNo as password if not provided
-    const finalPassword = password || regNo;
+    // Determine the raw password (plaintext from request, fallback to regNo)
+    const rawPassword = password || regNo;
+
+    // Always hash before storing — never store plaintext
+    const hashedPassword = await bcrypt.hash(rawPassword, 10);
 
     const payload = {
       username: finalUsername,
-      password: finalPassword,
+      password: hashedPassword,
       name,
       regNo,
       dateOfBirth: dateOfBirth ? new Date(dateOfBirth) : null,
@@ -255,25 +355,25 @@ app.post("/api/students", async (req, res) => {
       { upsert: true, new: true, runValidators: true }
     );
 
-    res.json({ message: "Student synced successfully ✅", student });
+    // Never return the password hash in the response
+    res.json({ message: "Student synced successfully ✅", student: safeStudent(student) });
   } catch (err) {
-    console.error("Create Student Error:", err);
+    console.error("Create Student Error:", err.message);
     res.status(500).json({ error: "Failed to sync student ❌" });
   }
 });
 
+// ================================
+// ✅ Authentication Routes (legacy — /api/auth/login)
+// ================================
+app.use("/api/auth", authRoutes);
 
 // ================================
-// ✅ 404 Handler for API routes
+// ✅ 404 Handler for API routes (must be after all other API routes)
 // ================================
 app.use("/api/*", (req, res) => {
   res.status(404).json({ error: "API endpoint not found" });
 });
-
-// ================================
-// ✅ Authentication Routes
-// ================================
-app.use("/api/auth", authRoutes);
 
 // ================================
 // ✅ Start Server

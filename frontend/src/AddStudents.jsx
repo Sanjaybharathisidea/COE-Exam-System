@@ -290,12 +290,25 @@ const AddStudents = () => {
       return;
     }
 
+    // Re-authenticate: require admin to enter credentials before destructive action
+    const adminUsername = window.prompt("Enter your Admin Username to confirm:");
+    if (!adminUsername) {
+      setMessage({ type: "error", text: "Admin username is required to delete all students." });
+      return;
+    }
+    const adminPassword = window.prompt("Enter your Admin Password to confirm:");
+    if (!adminPassword) {
+      setMessage({ type: "error", text: "Admin password is required to delete all students." });
+      return;
+    }
+
     try {
       const response = await fetch(`${API_BASE_URL}/api/students/all`, {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",
         },
+        body: JSON.stringify({ adminUsername, adminPassword }),
       });
 
       const data = await response.json();

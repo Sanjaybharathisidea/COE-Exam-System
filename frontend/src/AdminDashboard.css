@@ -1,0 +1,564 @@
+/* 3D SaaS Modern Design System for COE Admin Dashboard */
+
+:root {
+  --admin-sage-bg: #eef4ee;
+  --admin-card-bg: #ffffff;
+  --admin-forest: #18372b;
+  --admin-forest-hover: #0f261d;
+  --admin-indigo: #4f46e5;
+  --admin-indigo-light: #e0e7ff;
+  --admin-muted: #597365;
+  --admin-border: rgba(210, 228, 211, 0.7);
+  --admin-shadow: 0 20px 50px rgba(24, 55, 43, 0.08);
+  --admin-shadow-hover: 0 30px 60px rgba(24, 55, 43, 0.14);
+}
+
+.admin-shell {
+  min-height: 100vh;
+  background: radial-gradient(circle at 10% 10%, #f7faf7 0%, #eef4ee 80%);
+  color: #1b2e25;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Background Ambient Floating Orbs */
+.admin-shell__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+.admin-shell__orb--top {
+  width: 450px;
+  height: 450px;
+  top: -120px;
+  left: -100px;
+  background: radial-gradient(circle, #cde6cf 0%, transparent 70%);
+  animation: floatOrb 8s ease-in-out infinite;
+}
+
+.admin-shell__orb--bottom {
+  width: 500px;
+  height: 500px;
+  right: -150px;
+  bottom: -150px;
+  background: radial-gradient(circle, #b8dcb9 0%, transparent 70%);
+  animation: floatOrb 9s ease-in-out infinite 1.5s;
+}
+
+/* Sidebar Navigation */
+.admin-sidebar {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  border-right: 1px solid var(--admin-border);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 10px 0 30px rgba(24, 55, 43, 0.03);
+}
+
+.admin-sidebar__top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--admin-sage-bg);
+  padding: 12px;
+  border-radius: 20px;
+  border: 1px solid var(--admin-border);
+}
+
+.admin-brand__image-frame {
+  width: 44px;
+  height: 52px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid var(--admin-forest);
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.admin-brand__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-brand__title-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-brand__label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--admin-forest);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+
+.admin-brand__title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--admin-forest);
+  margin: 2px 0 0 0;
+}
+
+.admin-sidebar__meta {
+  background: var(--admin-sage-bg);
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.78rem;
+  color: var(--admin-muted);
+  font-weight: 600;
+  border: 1px solid var(--admin-border);
+}
+
+.admin-sidebar__meta p {
+  margin: 2px 0;
+}
+
+.admin-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.admin-menu__item {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--admin-muted);
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.admin-menu__item:hover {
+  background: var(--admin-sage-bg);
+  color: var(--admin-forest);
+  transform: translateX(3px);
+}
+
+.admin-menu__item.is-active {
+  background: var(--admin-forest);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(24, 55, 43, 0.25);
+  border-color: var(--admin-forest);
+}
+
+.admin-menu__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(24, 55, 43, 0.08);
+  color: var(--admin-forest);
+  font-size: 0.9rem;
+}
+
+.admin-menu__item.is-active .admin-menu__icon {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* Main Content Layout */
+.admin-main {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 32px;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+/* Top Action Header */
+.admin-main__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.admin-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid var(--admin-border);
+  padding: 10px 18px;
+  border-radius: 30px;
+  width: 320px;
+  box-shadow: 0 4px 15px rgba(24, 55, 43, 0.04);
+}
+
+.admin-search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--admin-forest);
+  width: 100%;
+}
+
+.admin-main__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-header-action {
+  background: #ffffff;
+  border: 1px solid var(--admin-border);
+  color: var(--admin-forest);
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(24, 55, 43, 0.04);
+  transition: all 0.25s ease;
+}
+
+.btn-header-action:hover {
+  background: var(--admin-forest);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(24, 55, 43, 0.15);
+}
+
+.admin-main__badge {
+  background: var(--admin-forest);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* Panel Area */
+.admin-main__panel {
+  background: transparent;
+  border: none;
+  min-height: 0;
+}
+
+/* 3D Dashboard SaaS Layout Components */
+.saas-dashboard-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Hero Overview Card */
+.hero-saas-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f6faf6 100%);
+  border-radius: 32px;
+  padding: 36px;
+  box-shadow: var(--admin-shadow);
+  border: 1px solid var(--admin-border);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 32px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-saas-card:hover {
+  box-shadow: var(--admin-shadow-hover);
+}
+
+.badge-pill-ai {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--admin-forest);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.hero-saas-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--admin-forest);
+  line-height: 1.15;
+  margin: 0 0 16px 0;
+}
+
+.hero-saas-title span {
+  color: var(--admin-indigo);
+}
+
+.hero-saas-desc {
+  font-size: 1rem;
+  color: var(--admin-muted);
+  line-height: 1.6;
+  margin-bottom: 24px;
+  max-width: 520px;
+}
+
+/* KPI Counter Cards Row */
+.kpi-cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.kpi-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(24, 55, 43, 0.05);
+  border: 1px solid var(--admin-border);
+  transition: transform 0.3s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-4px);
+}
+
+.kpi-label {
+  font-size: 0.82rem;
+  color: var(--admin-muted);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.kpi-value-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.kpi-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--admin-forest);
+}
+
+.kpi-growth {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #10b981;
+  background: #ecfdf5;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* Right Perspective Preview Widget */
+.hero-preview-widget {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 15px 35px rgba(24, 55, 43, 0.1);
+  border: 1px solid var(--admin-border);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.widget-ai-assistant {
+  background: var(--admin-indigo-light);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ai-icon {
+  width: 42px;
+  height: 42px;
+  background: var(--admin-indigo);
+  color: #ffffff;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.ai-text-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--admin-indigo);
+}
+
+.ai-text-sub {
+  font-size: 0.8rem;
+  color: #4338ca;
+}
+
+/* Performance Circular Gauge */
+.performance-gauge-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--admin-sage-bg);
+  padding: 16px 20px;
+  border-radius: 20px;
+}
+
+.gauge-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--admin-forest);
+}
+
+.gauge-sub {
+  font-size: 0.8rem;
+  color: var(--admin-muted);
+}
+
+/* 4-Column Feature Modules Grid */
+.features-saas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.feature-saas-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: var(--admin-shadow);
+  border: 1px solid var(--admin-border);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.feature-saas-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--admin-shadow-hover);
+  border-color: var(--admin-forest);
+}
+
+.feature-saas-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--admin-sage-bg);
+  color: var(--admin-forest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+.feature-saas-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--admin-forest);
+  margin-bottom: 8px;
+}
+
+.feature-saas-desc {
+  font-size: 0.85rem;
+  color: var(--admin-muted);
+  line-height: 1.5;
+}
+
+/* Stats Counter Bar */
+.metrics-counter-bar {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 24px 36px;
+  box-shadow: var(--admin-shadow);
+  border: 1px solid var(--admin-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.metric-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.metric-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--admin-sage-bg);
+  color: var(--admin-forest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.metric-num {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--admin-forest);
+}
+
+.metric-lbl {
+  font-size: 0.82rem;
+  color: var(--admin-muted);
+  font-weight: 600;
+}
+
+/* Responsive Grid Breakpoints */
+@media (max-width: 1200px) {
+  .hero-saas-card {
+    grid-template-columns: 1fr;
+  }
+  .features-saas-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .admin-shell {
+    grid-template-columns: 1fr;
+  }
+  .admin-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--admin-border);
+  }
+  .features-saas-grid {
+    grid-template-columns: 1fr;
+  }
+}

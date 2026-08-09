@@ -1,227 +1,191 @@
-import React, { useState, useEffect, useRef } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
-import clgLogo from './assets/CLG_LOGO.png';
-import godImg from './assets/GOD.jpg';
-import './Home.css';
-
-// Hook to detect if element is visible in viewport
-function useOnScreen(options) {
-  const ref = useRef();
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setIsVisible(true);
-        observer.unobserve(ref.current);
-      }
-    }, options);
-    if (ref.current) observer.observe(ref.current);
-    return () => {
-      if (ref.current) observer.unobserve(ref.current);
-    };
-  }, [ref, options]);
-
-  return [ref, isVisible];
-}
+import clgLogo from "./assets/CLG_LOGO.png";
+import godImg from "./assets/GOD.jpg";
+import heroStudent from "./assets/hero_student_3d.png";
+import studentAvatar from "./assets/student_avatar.png";
+import facultyAvatar from "./assets/faculty_avatar.png";
+import adminAvatar from "./assets/admin_avatar.png";
+import mobilePreview from "./assets/mobile_preview.png";
+import "./Home.css";
 
 function Home() {
   const navigate = useNavigate();
-  const green = "#B1FF8B";
-  const black = "#111212";
-  const borderRadius = "18px";
-  const cardShadow = "0 2px 16px rgba(44,62,80,0.10)";
-
-  // Mouse movement effect on hero image
-  const heroImgRef = useRef();
-
-  useEffect(() => {
-    const onMouseMove = (e) => {
-      if (!heroImgRef.current) return;
-      const { innerWidth, innerHeight } = window;
-      const x = (e.clientX / innerWidth - 0.5) * 10; // less tilt for subtlety
-      const y = (e.clientY / innerHeight - 0.5) * 10;
-      heroImgRef.current.style.transform = `rotateX(${-y}deg) rotateY(${x}deg) scale(1.02)`;
-      heroImgRef.current.style.transition = 'transform 0.1s ease-out';
-    };
-    window.addEventListener("mousemove", onMouseMove);
-    return () => window.removeEventListener("mousemove", onMouseMove);
-  }, []);
-
-  const cards = [{
-    title: "Exam Cell",
-    bgColor: "#fff",
-    textColor: black,
-    content: "An Examination Cell is crucial for institutional academic governance, conducting timely internal and model assessments, and managing Periyar University Semester Examinations and results."
-  }, {
-    title: "Key Activities",
-    bgColor: "#222",
-    textColor: "#fff",
-    content: (<ul style={{ paddingLeft: "1.1em", marginBottom: "0.3em" }}>
-      <li>Exam scheduling, paper preparation, and invigilation</li>
-      <li>Halls, seating, paper collection, result analysis</li>
-      <li>Preventing malpractices and coaching tests</li>
-      <li>Issue hall tickets, compliance, records</li>
-      <li>Faculty/administration collaboration</li>
-    </ul>)
-  }, {
-    title: "Internal Assessment & Semester Exams",
-    bgColor: "#fff",
-    textColor: black,
-    content: "Organizes continuous internal assessments, model tests, and semester exams, ensuring timetable release, question security, attendance, and strict protocols."
-  }, {
-    title: "Coordinators",
-    bgColor: green,
-    textColor: black,
-    content: <>
-      Dr.S. Nalini,<br />Head & AP / Mathematics<br />
-      Dr. P. Saravanan,<br />AP / English
-    </>
-  }];
 
   return (
-    <div className="eduread-bg" style={{ fontFamily: "'Open Sans', Arial, sans-serif", background: "#f7faf9", color: black, minHeight: "100vh" }}>
-      <style>{`
-        @keyframes fadeSlideIn {
-          from { opacity: 0; transform: translateY(40px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes slideInRight {
-          from { opacity: 0; transform: translateX(80px); }
-          to { opacity: 1; transform: translateX(0); }
-        }
-      `}</style>
-
-      {/* Header */}
-      <header className="eduread-header">
-        <div className="eduread-header-bar" style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: "center",
-          gap: "2.3em",
-          width: "100%",
-          background: "#232323",
-          padding: "1.2em 0 .3em 0"
-        }}>
-          <img ref={heroImgRef} src={godImg} alt="God" style={{
-            width: "72px", height: "102px",
-            borderRadius: "11px", objectFit: "cover", background: "#fff", border: "2px solid #FFC300"
-          }} />
-          <span style={{
-            color: "#FFC300",
-            fontWeight: "800",
-            fontSize: "1.55rem",
-            letterSpacing: "1px",
-            textAlign: "center"
-          }}>
-            ARULMIGU ARTHANAREESWARAR ARTS & SCIENCE COLLEGE
-          </span>
-          <img src={clgLogo} alt="College Logo" style={{
-            width: "72px", height: "102px",
-            borderRadius: "11px", objectFit: "cover", background: "#fff", border: "2px solid #FFC300"
-          }} />
-        </div>
-        <div style={{
-          color: "#fff",
-          background: "#232323",
-          textAlign: "center",
-          fontSize: "1.01rem",
-          fontWeight: 500,
-          padding: "0.38em 2em 0.94em 2em",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          gap: "1.8em"
-        }}>
-          <span>
-            Government of Tamil Nadu | Affiliated to Periyar University, Salem
-            <br />
-            Administered by Arulmigu Arthanareeswarar Temple, Tiruchengode
-          </span>
-          <button className="eduread-btn-yellow" style={{ marginLeft: "2em" }} onClick={() => navigate("/login")}>Login</button>
+    <div className="home-container">
+      {/* 🏛️ Top College Identity Banner */}
+      <header className="brand-header">
+        <div className="brand-header-content">
+          <div className="brand-logos-title">
+            <img src={godImg} alt="Deity" className="college-logo-img" />
+            <div>
+              <div className="college-title-text">
+                ARULMIGU ARTHANAREESWARAR ARTS & SCIENCE COLLEGE
+              </div>
+              <div className="college-sub-text">
+                Government of Tamil Nadu | Affiliated to Periyar University, Salem | Administered by Arulmigu Arthanareeswarar Temple, Tiruchengode
+              </div>
+            </div>
+          </div>
+          <img src={clgLogo} alt="College Logo" className="college-logo-img" />
         </div>
       </header>
 
-      {/* Hero */}
-      <section className="eduread-hero" style={{ animation: "fadeSlideIn 2.5s ease forwards" }}>
-        <div className="eduread-hero-overlay" />
-        <div className="eduread-hero-content">
-          <h2>Welcome to Exam Cell</h2>
-          <h1>Controller of the Examination</h1>
-          <p>“Examinations are not just a test of knowledge, but a celebration of learning and perseverance.”</p>
-          <button className="eduread-btn-yellow" onClick={() => navigate("/login")}>Get Started</button>
+      {/* 🌿 Main Navigation */}
+      <nav className="main-navbar">
+        <div className="nav-brand">
+          <span>COE Exam Portal</span>
+          <span className="nav-brand-badge">Autonomous</span>
         </div>
-      </section>
+        <ul className="nav-links">
+          <li><a href="#hero">Overview</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#portals">Portals</a></li>
+          <li><a href="#mobile">Mobile App</a></li>
+        </ul>
+        <button className="btn-primary-dark" onClick={() => navigate("/login")}>
+          Portal Login
+        </button>
+      </nav>
 
-      {/* Feature bar */}
-      <section className="eduread-featurebar" style={{ animation: "fadeSlideIn 2.5s ease forwards" }}>
-        <div className="eduread-featurebar-text" style={{ fontStyle: "italic", fontWeight: 500 }}>
-          “The best way to predict your future is to create it.”<br />
-          <span style={{ fontWeight: 700, fontStyle: "normal" }}>— Abraham Lincoln</span>
-        </div>
-        <div className="eduread-featurebar-cards">
-          <div className="eduread-featurebar-card">
-            <span role="img" aria-label="books">📚</span>
-            <div>Learn. Earn. Yearn.</div>
-          </div>
-          <div className="eduread-featurebar-card">
-            <span role="img" aria-label="writing">✍️</span>
-            <div>Read. Lead. Succeed.</div>
-          </div>
-          <div className="eduread-featurebar-card">
-            <span role="img" aria-label="target">🎯</span>
-            <div>Plan. Scan. Win.</div>
-          </div>
-        </div>
-      </section>
+      {/* 🔮 Hero Section with 3D Floating Elements & Orbs */}
+      <section className="hero-layout-grid" id="hero">
+        {/* Left Side: 3D Floating Portrait & Orbiting Orbs */}
+        <div className="hero-3d-wrapper">
+          <div className="sage-backdrop-circle" />
+          <img
+            src={heroStudent}
+            alt="COE Student 3D"
+            className="hero-main-portrait"
+          />
 
-      {/* Info main cards */}
-      <main className="eduread-main" style={{ animation: "fadeSlideIn 2.5s ease forwards" }}>
-        <section className="eduread-info-row">
-          <div className="eduread-info-left">
-            <h2>Exam Cell</h2>
-            <p>
-              An Examination Cell is crucial for institutional academic governance, conducting timely internal and model assessments, and managing Periyar University Semester Examinations and results.
-            </p>
-            <button className="eduread-btn-yellow" onClick={() => navigate("/login")}>Read More</button>
+          {/* Floating Orbiting Orbs */}
+          <div className="floating-orb orb-1" title="Hall Tickets">
+            🎓
           </div>
-          <div className="eduread-info-right">
-            <div className="eduread-eventbox">
-              <h3>Key Activities</h3>
-              <ul>
-                <li>Exam scheduling, paper preparation, and invigilation</li>
-                <li>Halls, seating, paper collection, result analysis</li>
-                <li>Preventing malpractices and coaching tests</li>
-                <li>Issue hall tickets, compliance, records</li>
-                <li>Faculty/administration collaboration</li>
-              </ul>
+          <div className="floating-orb orb-2" title="Exam Analytics">
+            📊
+          </div>
+          <div className="floating-orb orb-3" title="Assessment">
+            📝
+          </div>
+          <div className="floating-orb orb-4" title="Digital Results">
+            💌
+          </div>
+        </div>
+
+        {/* Right Side: Headline, Features, and Quick Widgets */}
+        <div className="hero-text-content">
+          <div className="hero-pill-badge">
+            ✨ Premium Autonomous Examination System
+          </div>
+          <h1 className="hero-title-headline">
+            Digitalizing Academic Excellence & Assessment
+          </h1>
+          <p className="hero-description">
+            Streamlining Controller of Examinations governance with automated hall allocations, question paper generation, instant result publishing, and real-time student analytics.
+          </p>
+
+          {/* 3 Top Feature Cards */}
+          <div className="feature-cards-grid" id="features">
+            <div className="feature-3d-card" onClick={() => navigate("/login")}>
+              <div className="feature-icon-wrapper">🎓</div>
+              <div className="feature-card-title">Hands-on Projects</div>
+            </div>
+
+            <div className="feature-3d-card" onClick={() => navigate("/login")}>
+              <div className="feature-icon-wrapper">⚙️</div>
+              <div className="feature-card-title">Exam Automation</div>
+            </div>
+
+            <div className="feature-3d-card" onClick={() => navigate("/login")}>
+              <div className="feature-icon-wrapper">💼</div>
+              <div className="feature-card-title">Learning Analytics</div>
             </div>
           </div>
-        </section>
-        <section className="eduread-pair">
-          <div className="eduread-pair-left">
-            <h3>Internal Assessment & Semester Exams</h3>
-            <p>
-              Organizes continuous internal assessments, model tests, and semester exams, ensuring timetable release, question security, attendance, and strict protocols.
-            </p>
-            <button className="eduread-btn-black">Apply Now</button>
-          </div>
-          <div className="eduread-pair-right">
-            <h3>Coordinators</h3>
-            <p>
-              Dr.S. Nalini, Head & AP / Mathematics<br />
-              Dr. P. Saravanan, AP / English
-            </p>
-            <button className="eduread-btn-black">Contact</button>
-          </div>
-        </section>
-      </main>
 
-      {/* Footer */}
-      <footer className="eduread-footer" style={{ animation: "fadeSlideIn 2.5s ease forwards" }}>
-        <span>
-          © All Rights Reserved @ AAASC | Made by <a href="https://www.linkedin.com/in/sanjay-bharathi-m-85169928a/" target="_blank" rel="noopener noreferrer">M. Sanjay Bharathi</a>
-        </span>
+          {/* Skill Assessments Widget */}
+          <div className="assessment-preview-card">
+            <div className="assessment-user-info">
+              <img
+                src={studentAvatar}
+                alt="Assessment User"
+                className="assessment-user-avatar"
+              />
+              <div>
+                <div style={{ fontWeight: 700, fontSize: "0.95rem", color: "#18372b" }}>
+                  Skill & Exam Assessments
+                </div>
+                <div style={{ fontSize: "0.8rem", color: "#597365" }}>
+                  Active Semester Evaluation & Seating Plan
+                </div>
+              </div>
+            </div>
+            <button className="btn-primary-dark" style={{ padding: "8px 18px", fontSize: "0.85rem" }} onClick={() => navigate("/login")}>
+              Explore
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 🚀 Bottom Grid Section: Portals + Mobile Showcase */}
+      <section className="bottom-sections-grid">
+        {/* Left Side: Featured Portals */}
+        <div className="featured-portals-container" id="portals">
+          <h2 className="section-title">Featured Portals</h2>
+          <div className="portal-cards-row">
+            {/* Student Card */}
+            <div className="portal-role-card" onClick={() => navigate("/login")}>
+              <img src={studentAvatar} alt="Student Portal" className="portal-avatar-img" />
+              <div className="portal-role-name">Student Portal</div>
+              <div className="portal-sub-label">Hall tickets & Results</div>
+              <button className="portal-btn-sm">Access</button>
+            </div>
+
+            {/* Faculty Card */}
+            <div className="portal-role-card" onClick={() => navigate("/login")}>
+              <img src={facultyAvatar} alt="Faculty Portal" className="portal-avatar-img" />
+              <div className="portal-role-name">Faculty Portal</div>
+              <div className="portal-sub-label">Papers & Marks Entry</div>
+              <button className="portal-btn-sm">Access</button>
+            </div>
+
+            {/* Admin Card */}
+            <div className="portal-role-card" onClick={() => navigate("/login")}>
+              <img src={adminAvatar} alt="Admin Portal" className="portal-avatar-img" />
+              <div className="portal-role-name">COE Admin</div>
+              <div className="portal-sub-label">Governance & Seating</div>
+              <button className="portal-btn-sm">Access</button>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Side: Mobile Showcase */}
+        <div className="mobile-showcase-banner" id="mobile">
+          <img
+            src={mobilePreview}
+            alt="Mobile App Preview"
+            className="mobile-preview-image"
+          />
+        </div>
+      </section>
+
+      {/* 📄 Modern Footer */}
+      <footer className="modern-footer">
+        <div>
+          © {new Date().getFullYear()} Controller of Examinations (COE) | Arulmigu Arthanareeswarar Arts & Science College
+        </div>
+        <div style={{ marginTop: "6px", fontSize: "0.82rem" }}>
+          Designed with 3D Aesthetics by{" "}
+          <a
+            href="https://www.linkedin.com/in/sanjay-bharathi-m-85169928a/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            M. Sanjay Bharathi
+          </a>
+        </div>
       </footer>
     </div>
   );

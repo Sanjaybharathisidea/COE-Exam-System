@@ -1,5 +1,7 @@
 services:
-  # Backend API Service
+  # ============================================================
+  # Backend API Service (Node.js on Render)
+  # ============================================================
   - type: web
     name: coe-exam-backend
     env: node
@@ -12,12 +14,16 @@ services:
         value: production
       - key: PORT
         value: 10000
-      - key: MONGO_URI
-        sync: false  # You'll set this in Render dashboard
+      # Set the following secrets in the Render Dashboard (do NOT hardcode here)
+      - key: MONGODB_URI
+        sync: false  # Set this in Render dashboard → your MongoDB Atlas connection string
+      - key: ADMIN_USERNAME
+        sync: false  # Set in Render dashboard
+      - key: ADMIN_PASSWORD
+        sync: false  # Set in Render dashboard
+      - key: FRONTEND_URL
+        value: https://xame.in,https://www.xame.in
 
-databases:
-  # MongoDB Database
-  - name: coe-exam-mongodb
-    plan: free
-    databaseName: coe_exam_system
-
+# NOTE: Render's free tier does NOT support MongoDB databases.
+# Use MongoDB Atlas (free M0 cluster) and paste the connection string
+# as MONGODB_URI in the Render dashboard environment variables.

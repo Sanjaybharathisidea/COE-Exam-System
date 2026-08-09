@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { LineChart, Line, CartesianGrid, XAxis, YAxis, Tooltip, Legend, BarChart, Bar, PieChart, Pie, Cell } from "recharts";
+import { LineChart, Line, CartesianGrid, XAxis, YAxis, Tooltip, Legend, PieChart, Pie, Cell } from "recharts";
 
-// Demo metric data
 const COLLEGE_INFO = {
   name: "Arulmigu Arthanareeswarar Arts and Science College",
   students: 3200,
@@ -11,7 +10,6 @@ const COLLEGE_INFO = {
   satisfaction: 84
 };
 
-// Example chart data
 const examData = [
   { name: "Jan", Exams: 12 },
   { name: "Feb", Exams: 20 },
@@ -33,109 +31,109 @@ const departmentData = [
   { name: "Commerce", value: 3 }
 ];
 
-const COLORS = ['#8884d8', '#82ca9d', '#ffc658'];
+const COLORS = ['#18372b', '#4f46e5', '#86b088'];
 
 function DashboardDisplay() {
   const [dateTime, setDateTime] = useState(new Date());
+
   useEffect(() => {
     const timer = setInterval(() => setDateTime(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
 
   return (
-    <div style={{
-      background: "#181c2b",
-      borderRadius: "20px",
-      boxShadow: "0 6px 32px #13122899",
-      padding: "2rem 2vw",
-      maxWidth: "1400px",
-      margin: "auto",
-      color: "#F4F5FA",
-      width: "100%",
-      boxSizing: "border-box",
-      overflow: "hidden"
-    }}>
-      {/* Top Row: College info & Date/Time */}
-      <div style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        marginBottom: "2rem",
-        flexWrap: "wrap",
-        gap: "1.5rem",
-        width: "100%",
-        overflow: "hidden"
-      }}>
-        <div style={{ flex: "1 1 300px", minWidth: "250px" }}>
-          <h2 style={{ margin: 0, fontWeight: "700", fontSize: "1.8rem", color: "#fff", lineHeight: "1.2" }}>
-            {COLLEGE_INFO.name}
-          </h2>
-          <div style={{ color: "#89a4e8", fontSize: "1.12rem", fontWeight: 500, margin: "0.3rem 0" }}>
-            Welcome, Controller!
+    <div className="saas-dashboard-grid">
+      {/* 🚀 1. Hero 3D SaaS Card */}
+      <div className="hero-saas-card">
+        <div>
+          <div className="badge-pill-ai">
+            ✨ AI-Powered Exam Governance
           </div>
-          <div style={{ color: "#8694a7", fontSize: "1rem" }}>
-            {dateTime.toLocaleDateString()} &nbsp; {dateTime.toLocaleTimeString()}
+          <h1 className="hero-saas-title">
+            One Platform. <br />
+            <span>Endless Possibilities.</span>
+          </h1>
+          <p className="hero-saas-desc">
+            COE System integrates seating plans, faculty invigilation, automatic hall allocation, and student result analytics into one seamless controller workspace.
+          </p>
+
+          {/* KPI Metrics Row */}
+          <div className="kpi-cards-row">
+            <div className="kpi-card">
+              <div className="kpi-label">Total Exams</div>
+              <div className="kpi-value-wrap">
+                <div className="kpi-value">128</div>
+                <div className="kpi-growth">+24%</div>
+              </div>
+            </div>
+
+            <div className="kpi-card">
+              <div className="kpi-label">Completed</div>
+              <div className="kpi-value-wrap">
+                <div className="kpi-value">96</div>
+                <div className="kpi-growth">+18%</div>
+              </div>
+            </div>
+
+            <div className="kpi-card">
+              <div className="kpi-label">In Progress</div>
+              <div className="kpi-value-wrap">
+                <div className="kpi-value">32</div>
+                <div className="kpi-growth">+12%</div>
+              </div>
+            </div>
           </div>
         </div>
-        <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", justifyContent: "center", flex: "1 1 auto" }}>
-          <StatCard value={COLLEGE_INFO.students} label="Students" icon="🧑‍🎓" color="#9bdafb" />
-          <StatCard value={COLLEGE_INFO.faculty} label="Faculty" icon="🧑‍🏫" color="#fed76a" />
-          <StatCard value={COLLEGE_INFO.departments} label="Departments" icon="🏛️" color="#95f5ae" />
-          <StatCard value={COLLEGE_INFO.halls} label="Exam Halls" icon="🏟️" color="#b3bbe8" />
-        </div>
-        <div style={{ 
-          minWidth: "120px", 
-          maxWidth: "140px", 
-          flexShrink: 0,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center"
-        }}>
-          <CircularProgress value={COLLEGE_INFO.satisfaction} color="#FF6A6A" />
-          <span style={{ marginTop: "0.4rem", color: "#FF6A6A", fontWeight: "600", fontSize: "0.9rem", textAlign: "center" }}>
-            Satisfaction
-          </span>
+
+        {/* Right Preview Card */}
+        <div className="hero-preview-widget">
+          {/* AI Assistant Widget */}
+          <div className="widget-ai-assistant">
+            <div className="ai-icon">🤖</div>
+            <div>
+              <div className="ai-text-title">AI Exam Assistant</div>
+              <div className="ai-text-sub">What workflow can I assist you with today?</div>
+            </div>
+          </div>
+
+          {/* Performance Gauge Card */}
+          <div className="performance-gauge-card">
+            <div>
+              <div className="gauge-title">Governance Performance</div>
+              <div className="gauge-sub">This week +16% efficiency</div>
+            </div>
+            <CircularProgress value={78} color="#18372b" />
+          </div>
+
+          {/* Live Date / Time Stamp */}
+          <div style={{ background: "#ffffff", padding: "12px 16px", borderRadius: "16px", fontSize: "0.85rem", color: "#597365", fontWeight: "600", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <span>🕒 Live Server Time</span>
+            <span>{dateTime.toLocaleTimeString()}</span>
+          </div>
         </div>
       </div>
 
-      {/* Charts Row */}
-      <div style={{
-        display: "flex",
-        gap: "2rem",
-        marginTop: "2rem",
-        flexWrap: "wrap"
-      }}>
+      {/* 📊 2. Recharts Analytics Row */}
+      <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "20px" }}>
         {/* Line Chart */}
-        <div style={{
-          background: "#232946",
-          padding: "1rem",
-          borderRadius: "14px",
-          boxShadow: "0 4px 14px #19162275",
-          flex: 2,
-          minWidth: "350px"
-        }}>
-          <h3 style={{ color: "#fff", fontSize: "1.2rem", marginBottom: "0.6rem" }}>Exams per Month</h3>
-          <LineChart width={400} height={200} data={examData}>
-            <Line type="monotone" dataKey="Exams" stroke="#00bdaa" strokeWidth={3}/>
-            <CartesianGrid stroke="#22233a" />
-            <XAxis dataKey="name" stroke="#89a4e8" />
-            <YAxis stroke="#89a4e8" />
-            <Tooltip />
-            <Legend />
-          </LineChart>
+        <div style={{ background: "#ffffff", padding: "24px", borderRadius: "24px", boxShadow: "0 20px 50px rgba(24, 55, 43, 0.08)", border: "1px solid rgba(210, 228, 211, 0.7)" }}>
+          <h3 style={{ color: "#18372b", fontSize: "1.2rem", fontWeight: "800", marginBottom: "16px" }}>Monthly Exam Schedule</h3>
+          <div style={{ width: "100%", height: "220px" }}>
+            <LineChart width={480} height={200} data={examData}>
+              <Line type="monotone" dataKey="Exams" stroke="#18372b" strokeWidth={3} />
+              <CartesianGrid stroke="#eef4ee" />
+              <XAxis dataKey="name" stroke="#597365" />
+              <YAxis stroke="#597365" />
+              <Tooltip />
+              <Legend />
+            </LineChart>
+          </div>
         </div>
+
         {/* Pie Chart */}
-        <div style={{
-          background: "#232946",
-          padding: "1rem",
-          borderRadius: "14px",
-          boxShadow: "0 4px 14px #19162275",
-          flex: 1,
-          minWidth: "260px"
-        }}>
-          <h3 style={{ color: "#fff", fontSize: "1.2rem", marginBottom: "0.6rem" }}>Department Distribution</h3>
-          <PieChart width={250} height={200}>
+        <div style={{ background: "#ffffff", padding: "24px", borderRadius: "24px", boxShadow: "0 20px 50px rgba(24, 55, 43, 0.08)", border: "1px solid rgba(210, 228, 211, 0.7)" }}>
+          <h3 style={{ color: "#18372b", fontSize: "1.2rem", fontWeight: "800", marginBottom: "16px" }}>Department Distribution</h3>
+          <PieChart width={240} height={200}>
             <Pie
               data={departmentData}
               dataKey="value"
@@ -143,53 +141,111 @@ function DashboardDisplay() {
               cx="50%"
               cy="50%"
               outerRadius={65}
-              fill="#8884d8"
+              fill="#18372b"
               label
             >
               {departmentData.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]}/>
+                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
               ))}
             </Pie>
             <Legend />
           </PieChart>
         </div>
       </div>
+
+      {/* ⚡ 3. 4-Column Feature Modules Grid */}
+      <div className="features-saas-grid">
+        <div className="feature-saas-card">
+          <div className="feature-saas-icon">🗓️</div>
+          <div className="feature-saas-title">Timetable Generator</div>
+          <div className="feature-saas-desc">Auto-generate conflict-free timetables across all 15 departments.</div>
+        </div>
+
+        <div className="feature-saas-card">
+          <div className="feature-saas-icon">🏛️</div>
+          <div className="feature-saas-title">Hall Automation</div>
+          <div className="feature-saas-desc">Instant seating matrix allocation for 22 exam halls.</div>
+        </div>
+
+        <div className="feature-saas-card">
+          <div className="feature-saas-icon">📝</div>
+          <div className="feature-saas-title">Paper Feeding</div>
+          <div className="feature-saas-desc">Encrypted bulk question paper repository & verification.</div>
+        </div>
+
+        <div className="feature-saas-card">
+          <div className="feature-saas-icon">📊</div>
+          <div className="feature-saas-title">Analytics & Reports</div>
+          <div className="feature-saas-desc">Real-time student evaluation and grade publishing metrics.</div>
+        </div>
+      </div>
+
+      {/* 📈 4. Metrics Counter Bar */}
+      <div className="metrics-counter-bar">
+        <div className="metric-item">
+          <div className="metric-icon">🚀</div>
+          <div>
+            <div className="metric-num">12K+</div>
+            <div className="metric-lbl">Active Students</div>
+          </div>
+        </div>
+
+        <div className="metric-item">
+          <div className="metric-icon">✅</div>
+          <div>
+            <div className="metric-num">240K+</div>
+            <div className="metric-lbl">Exams Processed</div>
+          </div>
+        </div>
+
+        <div className="metric-item">
+          <div className="metric-icon">⏱️</div>
+          <div>
+            <div className="metric-num">99.9%</div>
+            <div className="metric-lbl">System Uptime</div>
+          </div>
+        </div>
+
+        <div className="metric-item">
+          <div className="metric-icon">⭐</div>
+          <div>
+            <div className="metric-num">4.9/5</div>
+            <div className="metric-lbl">Governance Rating</div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
 
-// Stat Card
-function StatCard({ value, label, icon, color }) {
-  return (
-    <div style={{
-      background: "#232946",
-      padding: "0.9rem",
-      borderRadius: "14px",
-      minWidth: "95px",
-      maxWidth: "110px",
-      textAlign: "center",
-      margin: "0 0.2rem",
-      flex: "1 1 auto"
-    }}>
-      <div style={{ fontSize: "1.8rem" }}>{icon}</div>
-      <div style={{ fontSize: "1.5rem", fontWeight: "700", color }}>{value}</div>
-      <div style={{ fontSize: "0.9rem", color: "#e4e8f1", fontWeight: "500" }}>{label}</div>
-    </div>
-  );
-}
-
-// Circular Progress SVG
-function CircularProgress({ value, size = 100, color = "#FF6A6A" }) {
-  const r = size / 2 - 12;
+// Circular Progress SVG Gauge Component
+function CircularProgress({ value, size = 70, color = "#18372b" }) {
+  const r = size / 2 - 8;
   const circumference = 2 * Math.PI * r;
   const offset = circumference * (1 - value / 100);
   return (
     <svg width={size} height={size} style={{ display: "block" }}>
-      <circle cx={size/2} cy={size/2} r={r} fill="#232946" stroke="#28243B" strokeWidth="12"/>
-      <circle cx={size/2} cy={size/2} r={r} fill="none" stroke={color} strokeWidth="12"
-              strokeDasharray={circumference} strokeDashoffset={offset} strokeLinecap="round"
-              style={{transition: "stroke-dashoffset 0.5s"}}/>
-      <text x="50%" y="55%" textAnchor="middle" fontWeight="bold" fontSize={size/4.5} fill={color}>
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#eef4ee" strokeWidth="8" />
+      <circle
+        cx={size / 2}
+        cy={size / 2}
+        r={r}
+        fill="none"
+        stroke={color}
+        strokeWidth="8"
+        strokeDasharray={circumference}
+        strokeDashoffset={offset}
+        strokeLinecap="round"
+        style={{ transition: "stroke-dashoffset 0.5s ease" }}
+      />
+      <text
+        x="50%"
+        y="56%"
+        textAnchor="middle"
+        fontWeight="800"
+        fontSize={size / 4}
+        fill={color}
+      >
         {value}%
       </text>
     </svg>
